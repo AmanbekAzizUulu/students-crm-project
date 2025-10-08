@@ -1,0 +1,48 @@
+# Java
+*.class
+*.jar
+*.war
+*.ear
+*.iml
+*.log
+*.javadoc
+*.hprof
+*.swp
+*.swo
+*.DS_Store
+
+# VSCode
+.github
+.history/
+*.code-workspace
+
+# Build directories
+/bin/
+/build/
+/out/
+/target/
+
+# IDE files
+.idea/
+*.ipr
+*.iws
+
+# OS generated files
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Maven
+.mvn/
+.settings/
+*.mvn
+
+# Gradle
+.gradle/
+build/
+
+# Others
+*.tmp
+*.bak
+*.orig
+*.rej

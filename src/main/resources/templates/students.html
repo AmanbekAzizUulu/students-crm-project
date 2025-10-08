@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Student Management System</title>
+	<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body>
+	<div class="container mt-4">
+		<h2>Students List <span class="badge bg-secondary" id="studentCount">Loading...</span></h2>
+
+		<div class="text-center" id="loadingSpinner" style="display:none;">
+			<div class="spinner-border text-primary" role="status"></div>
+			<p>Loading students...</p>
+		</div>
+
+		<div class="alert alert-danger d-none" id="errorAlert" role="alert">
+			<span id="errorMessage"></span>
+		</div>
+
+		<table class="table table-striped mt-3" id="studentsTable">
+			<thead>
+				<tr>
+					<th>ID</th>
+					<th>Name</th>
+					<th>Date of Birth</th>
+					<th>Age</th>
+					<th>Email</th>
+				</tr>
+			</thead>
+			<tbody>
+				<!-- Students will be added here dynamically -->
+			</tbody>
+		</table>
+	</div>
+
+	<script>
+		const API_URL = '/api/v1/students';
+
+		function showLoading() {
+			document.getElementById('loadingSpinner').style.display = 'block';
+			document.getElementById('errorAlert').classList.add('d-none');
+		}
+
+		function hideLoading() {
+			document.getElementById('loadingSpinner').style.display = 'none';
+		}
+
+		function showError(message) {
+			document.getElementById('errorMessage').textContent = message;
+			document.getElementById('errorAlert').classList.remove('d-none');
+		}
+
+		function calculateAge(dateOfBirth) {
+			const today = new Date();
+			const birthDate = new Date(dateOfBirth);
+			let age = today.getFullYear() - birthDate.getFullYear();
+			const monthDiff = today.getMonth() - birthDate.getMonth();
+			if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birthDate.getDate())) age--;
+			return age;
+		}
+
+		function formatDate(dateString) {
+			return new Date(dateString).toLocaleDateString();
+		}
+
+		function renderStudents(students) {
+			const tbody = document.querySelector('#studentsTable tbody');
+			const countElement = document.getElementById('studentCount');
+			countElement.textContent = `${students.length} Students`;
+
+			tbody.innerHTML = students.length
+				? students.map(s => `
+                    <tr>
+                        <td>${s.id}</td>
+                        <td>${s.firstName} ${s.lastName}</td>
+                        <td>${formatDate(s.dateOfBirth)}</td>
+                        <td>${calculateAge(s.dateOfBirth)}</td>
+                        <td><a href="mailto:${s.email}">${s.email}</a></td>
+                    </tr>
+                `).join('')
+				: `<tr><td colspan="5" class="text-center">No students found.</td></tr>`;
+		}
+
+		async function fetchStudents() {
+			showLoading();
+			try {
+				const response = await fetch(API_URL);
+				if (!response.ok) throw new Error(`HTTP ${response.status}`);
+				const students = await response.json();
+				renderStudents(students);
+				hideLoading();
+			} catch (error) {
+				hideLoading();
+				showError(`Failed to load students: ${error.message}`);
+			}
+		}
+
+		document.addEventListener('DOMContentLoaded', fetchStudents);
+	</script>
+
+	<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

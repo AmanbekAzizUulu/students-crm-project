@@ -1,0 +1,18 @@
+
+{
+  "[sql]": {
+    "github.copilot.inlineSuggest.enable": false
+},
+"sqltools.connections": [
+	{
+		"ssh": "Disabled",
+		"previewLimit": 50,
+		"server": "localhost",
+		"port": 5432,
+		"driver": "PostgreSQL",
+		"name": "Students DB Connection",
+		"database": "students_db",
+		"username": "postgres"
+	}
+]
+}

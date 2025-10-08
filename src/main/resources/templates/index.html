@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Students CRM System</title>
+
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="/webjars/bootstrap/5.3.3/css/bootstrap.min.css">
+
+    <style>
+        html, body {
+            height: 100%;
+            margin: 0;
+        }
+
+        body {
+            display: flex;
+            flex-direction: column;
+        }
+
+        main {
+            flex: 1;
+        }
+
+        /* Sticky Navbar */
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 1020;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .hero-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            margin-top: -1px; /* Убираем зазор между navbar и hero */
+        }
+
+        .feature-card {
+            transition: transform 0.3s ease;
+            border: none;
+            border-radius: 15px;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .stats-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        /* Плавный скролл для якорных ссылок */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Дополнительный отступ для контента под sticky navbar */
+        .sticky-offset {
+            scroll-margin-top: 80px;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Sticky Навбар -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container-fluid">
+            <a class="navbar-brand fw-bold" th:href="@{/}">
+                🎓 Students CRM
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" th:href="@{/}">Главная</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" th:href="@{/students}">Студенты</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" th:href="@{/api/v1/students}">API</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" th:href="@{/health}">Статус</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Основной контент -->
+    <main>
+        <!-- Герой-блок -->
+        <header class="hero-section text-white text-center py-5">
+            <div class="container">
+                <h1 class="display-4 fw-bold mb-4">🎓 Students CRM System</h1>
+                <p class="lead mb-4">Современная система управления студентами и учебными процессами</p>
+                <div class="row justify-content-center">
+                    <div class="col-md-8">
+                        <a th:href="@{/students}" class="btn btn-light btn-lg me-3">
+                            📋 Управление студентами
+                        </a>
+                        <a th:href="@{/api/v1/students}" class="btn btn-outline-light btn-lg">
+                            🔧 REST API
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Статистика -->
+        <section class="py-4 bg-light sticky-offset">
+            <div class="container">
+                <div class="row text-center">
+                    <div class="col-md-3">
+                        <div class="stats-number" th:text="${totalStudents != null ? totalStudents : '0'}">0</div>
+                        <p class="text-muted">Всего студентов</p>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="stats-number">2</div>
+                        <p class="text-muted">Базы данных</p>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="stats-number">100%</div>
+                        <p class="text-muted">Доступность</p>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="stats-number">24/7</div>
+                        <p class="text-muted">Поддержка</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Функциональность -->
+        <section class="py-5 sticky-offset">
+            <div class="container">
+                <h2 class="text-center mb-5">Возможности системы</h2>
+                <div class="row g-4">
+                    <div class="col-md-4">
+                        <div class="card h-100 feature-card shadow">
+                            <div class="card-body text-center p-4">
+                                <div class="mb-3">👥</div>
+                                <h5 class="card-title">Управление студентами</h5>
+                                <p class="card-text">Добавление, редактирование, удаление и поиск студентов. Полный контроль над данными.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card h-100 feature-card shadow">
+                            <div class="card-body text-center p-4">
+                                <div class="mb-3">🛠️</div>
+                                <h5 class="card-title">REST API</h5>
+                                <p class="card-text">Полнофункциональное API для интеграции с другими системами и мобильными приложениями.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card h-100 feature-card shadow">
+                            <div class="card-body text-center p-4">
+                                <div class="mb-3">📊</div>
+                                <h5 class="card-title">Аналитика</h5>
+                                <p class="card-text">Статистика и отчеты по студентам, возрастам и другим параметрам.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row g-4 mt-2">
+                    <div class="col-md-6">
+                        <div class="card h-100 feature-card shadow">
+                            <div class="card-body text-center p-4">
+                                <div class="mb-3">💾</div>
+                                <h5 class="card-title">Поддержка БД</h5>
+                                <p class="card-text">Работа с PostgreSQL для продакшена и H2 для разработки. Легкое переключение между базами.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="card h-100 feature-card shadow">
+                            <div class="card-body text-center p-4">
+                                <div class="mb-3">🎯</div>
+                                <h5 class="card-title">Spring Boot</h5>
+                                <p class="card-text">Построено на современном стеке: Spring Boot 3, JPA, Thymeleaf, Bootstrap 5.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Быстрый старт -->
+        <section class="py-5 bg-light sticky-offset">
+            <div class="container">
+                <h2 class="text-center mb-4">Быстрый старт</h2>
+                <div class="row justify-content-center">
+                    <div class="col-md-8">
+                        <div class="card">
+                            <div class="card-body">
+                                <h5 class="card-title">🚀 Начните работу за 3 шага:</h5>
+                                <ol class="mt-3">
+                                    <li>Перейдите в раздел <strong>"Студенты"</strong> для управления данными</li>
+                                    <li>Используйте <strong>REST API</strong> для програмmatic доступа</li>
+                                    <li>Проверьте <strong>статус системы</strong> для мониторинга</li>
+                                </ol>
+                                <div class="text-center mt-4">
+                                    <a th:href="@{/students}" class="btn btn-primary btn-lg">
+                                        Начать работу →
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Подвал -->
+    <footer class="bg-dark text-white text-center py-4">
+        <div class="container">
+            <p class="mb-2">🎓 Students CRM System</p>
+            <p class="mb-0 text-muted">
+                &copy; 2025 Built with Spring Boot & Bootstrap |
+                <span th:text="|Profile: ${@environment.getActiveProfiles().length > 0 ? @environment.getActiveProfiles()[0] : 'default'}|">
+                    Profile: default
+                </span>
+            </p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="/webjars/popper.js/2.11.7/umd/popper.min.js"></script>
+    <script src="/webjars/bootstrap/5.3.3/js/bootstrap.min.js"></script>
+</body>
+
+</html>
