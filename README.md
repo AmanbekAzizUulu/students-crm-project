@@ -1,6 +1,7 @@
 # 🎯 Доступные эндпоинты
 
-## 🟩 GET запросы:
+## 🟩 GET запросы
+
 - `GET /api/v1/students`
 - `GET /api/v1/students/{id}`
 - `GET /api/v1/students/email/{email}`
@@ -12,19 +13,23 @@
 - `GET /api/v1/students/health`
 - `GET /api/v1/students/statistics`
 
-## 🟨 POST запросы:
+## 🟨 POST запросы
+
 - `POST /api/v1/students`
 - `POST /api/v1/students/batch`
 
-## 🟦 PUT запросы:
+## 🟦 PUT запросы
+
 - `PUT /api/v1/students/{id}`
 - `PUT /api/v1/students/{id}/email`
 
-## 🟧 PATCH запросы:
+## 🟧 PATCH запросы
+
 - `PATCH /api/v1/students/{id}/firstname`
 - `PATCH /api/v1/students/{id}/lastname`
 
-## 🟥 DELETE запросы:
+## 🟥 DELETE запросы
+
 - `DELETE /api/v1/students/{id}`
 - `DELETE /api/v1/students/email/{email}`
 - `DELETE /api/v1/students`
@@ -150,7 +155,8 @@ DELETE http://localhost:8080/api/v1/students
 
 ## 2. **Postman** (GUI вариант)
 
-### Коллекция для импорта:
+### Коллекция для импорта
+
 ```json
 {
   "info": {
@@ -496,7 +502,8 @@ DELETE http://localhost:8080/api/v1/students
 
 ## 3. **cURL команды** (терминал)
 
-### POST - Создание студента:
+### POST - Создание студента
+
 ```bash
 curl -X POST http://localhost:8080/api/v1/students \
   -H "Content-Type: application/json" \
@@ -509,7 +516,8 @@ curl -X POST http://localhost:8080/api/v1/students \
   }'
 ```
 
-### PUT - Обновление студента:
+### PUT - Обновление студента
+
 ```bash
 curl -X PUT http://localhost:8080/api/v1/students/1 \
   -H "Content-Type: application/json" \
@@ -522,7 +530,8 @@ curl -X PUT http://localhost:8080/api/v1/students/1 \
   }'
 ```
 
-### PATCH - Частичное обновление:
+### PATCH - Частичное обновление
+
 ```bash
 # Обновление имени
 curl -X PATCH http://localhost:8080/api/v1/students/1/firstname \
@@ -535,7 +544,8 @@ curl -X PATCH http://localhost:8080/api/v1/students/1/lastname \
   -d "НоваяФамилия"
 ```
 
-### DELETE - Удаление:
+### DELETE - Удаление
+
 ```bash
 # Удалить по ID
 curl -X DELETE http://localhost:8080/api/v1/students/1
@@ -549,7 +559,8 @@ curl -X DELETE http://localhost:8080/api/v1/students
 
 ## 4. **Браузерные инструменты**
 
-### Chrome/Firefox Developer Tools:
+### Chrome/Firefox Developer Tools
+
 1. Откройте **F12 → Console**
 2. Используйте `fetch()` API:
 
@@ -578,7 +589,8 @@ fetch('http://localhost:8080/api/v1/students/1', {
 
 ## 5. **Порядок тестирования:**
 
-### Рекомендуемая последовательность:
+### Рекомендуемая последовательность
+
 1. **GET** `/api/v1/students` - проверить начальные данные
 2. **POST** - создать тестового студента
 3. **GET** по ID/email - проверить создание

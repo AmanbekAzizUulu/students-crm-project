@@ -1,4 +1,4 @@
-# Разделение на два профиля:
+# Разделение на два профиля
 
 ## 1. **Основной файл `application.yaml`** (общие настройки)
 
@@ -108,7 +108,8 @@ logging:
 
 ## 2. **Альтернативно: отдельные файлы**
 
-### `application.yaml` (только общие настройки):
+### `application.yaml` (только общие настройки)
+
 ```yaml
 # Общие настройки
 spring:
@@ -135,7 +136,8 @@ spring:
     active: dev
 ```
 
-### `application-dev.yaml` (H2):
+### `application-dev.yaml` (H2)
+
 ```yaml
 spring:
   datasource:
@@ -173,7 +175,8 @@ logging:
     org.hibernate.SQL: DEBUG
 ```
 
-### `application-prod.yaml` (PostgreSQL):
+### `application-prod.yaml` (PostgreSQL)
+
 ```yaml
 spring:
   datasource:
@@ -210,6 +213,7 @@ logging:
 ## 🚀 **Как переключаться между профилями:**
 
 ### **1. Через командную строку:**
+
 ```bash
 # H2 (по умолчанию или явно)
 mvn spring-boot:run
@@ -221,6 +225,7 @@ mvn spring-boot:run -Dspring-boot.run.arguments=--spring.profiles.active=prod
 ```
 
 ### **2. Через переменные окружения:**
+
 ```bash
 # Windows
 set SPRING_PROFILES_ACTIVE=prod
@@ -232,6 +237,7 @@ mvn spring-boot:run
 ```
 
 ### **3. В VS Code (launch.json):**
+
 ```json
 {
     "configurations": [
@@ -256,6 +262,7 @@ mvn spring-boot:run
 ```
 
 ### **4. В IntelliJ IDEA:**
+
 - Run → Edit Configurations
 - Добавьте в "Program arguments": `--spring.profiles.active=prod`
 
